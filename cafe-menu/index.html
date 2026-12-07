@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>منوی دیجیتال | کافه رُست</title>
+  <meta name="description" content="منوی دیجیتال کافه رُست؛ اسپرسوهای تازه‌دم، نوشیدنی‌های گرم و سرد، دسرهای خانگی و صبحانه. بدون دیتابیس، با JSON و GitHub Pages.">
+  <meta name="theme-color" content="#211712">
+  <meta property="og:title" content="منوی دیجیتال کافه رُست">
+  <meta property="og:description" content="قهوه‌ی تازه، فضایی گرم و لحظه‌هایی برای ماندن">
+  <meta property="og:image" content="assets/images/hero.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#menu">پرش به منو</a>
+
+  <!-- ═══ هدر و هیرو ═══ -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <img id="heroLogo" src="assets/images/logo.svg" alt="لوگوی کافه" class="hero-logo" width="76" height="76">
+      <h1 id="heroName" class="hero-name">کافه رُست</h1>
+      <p id="heroTagline" class="hero-tagline">قهوه‌ی تازه، فضایی گرم و لحظه‌هایی برای ماندن</p>
+      <div class="hero-meta">
+        <span class="chip-meta" id="openBadge">…</span>
+        <span class="chip-meta" id="metaHours">…</span>
+        <a class="chip-meta chip-link" id="metaPhone" href="#"><span>…</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ نوار چسبان: جست‌وجو + دسته‌بندی‌ها ═══ -->
+  <div class="toolbar" id="toolbar">
+    <div class="searchbox">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="جست‌وجو در منو…" aria-label="جست‌وجو در منو" autocomplete="off" enterkeyhint="search">
+      <button id="searchClear" class="search-clear" type="button" hidden aria-label="پاک کردن جست‌وجو">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="catnav" aria-label="دسته‌بندی‌های منو">
+      <div class="chips" id="chips"></div>
+    </nav>
+  </div>
+
+  <!-- ═══ منو ═══ -->
+  <main id="menu" class="menu" tabindex="-1">
+    <div id="skeleton" class="grid" aria-hidden="true"></div>
+
+    <div id="errorState" class="state" hidden>
+      <svg class="state-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <h2>منو بارگذاری نشد</h2>
+      <p>اتصال به فایل‌های داده ممکن نشد؛ اگر این صفحه را مستقیم از کامپیوتر باز کرده‌اید، آن را با یک سرور محلی اجرا کنید.</p>
+      <button id="retryBtn" class="btn" type="button">تلاش دوباره</button>
+    </div>
+
+    <div id="emptyState" class="state" hidden>
+      <svg class="state-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></svg>
+      <h2>نتیجه‌ای پیدا نشد</h2>
+      <p>چیز دیگری را جست‌وجو کنید یا جست‌وجو را پاک کنید.</p>
+      <button id="emptyClear" class="btn" type="button">پاک کردن جست‌وجو</button>
+    </div>
+  </main>
+
+  <!-- ═══ فوتر ═══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img id="footLogo" src="assets/images/logo.svg" alt="" width="56" height="56">
+        <div>
+          <p class="footer-name" id="footName">کافه رُست</p>
+          <p class="footer-tag" id="footTagline">قهوه‌ی تازه، فضایی گرم و لحظه‌هایی برای ماندن</p>
+        </div>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-block">
+          <h3>تماس با ما</h3>
+          <a id="footPhone" href="#" class="footer-line">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span>…</span>
+          </a>
+          <a id="footInstagram" href="#" target="_blank" rel="noopener" class="footer-line">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+            <span>اینستاگرام</span>
+          </a>
+          <p id="footAddress" class="footer-line footer-address">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>…</span>
+          </p>
+        </div>
+        <div class="footer-block">
+          <h3>ساعت کاری</h3>
+          <p id="footHours" class="footer-line">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>…</span>
+          </p>
+          <p id="footWifi" class="footer-line">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13a10 10 0 0 1 14 0M8.5 16.5a6 6 0 0 1 7 0M2 9.5a15 15 0 0 1 20 0M12 20h.01"/></svg>
+            <span>…</span>
+          </p>
+          <p id="footNote" class="footer-note">…</p>
+        </div>
+      </div>
+      <p class="footer-copy">
+        <span>© <span id="footYear">۱۴۰۴</span> کافه رُست — منوی دیجیتالِ بدون دیتابیس، ساخته‌شده با HTML، CSS و JavaScript خالص.</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ═══ بازگشت به بالا ═══ -->
+  <button id="toTop" class="totop" type="button" aria-label="بازگشت به بالا" hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- ═══ مودال جزئیات محصول ═══ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-sheet">
+      <button id="modalClose" class="modal-close" type="button" aria-label="بستن">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <img id="modalImage" src="" alt="" width="640" height="640">
+      <div class="modal-body">
+        <div class="modal-badges" id="modalBadges"></div>
+        <h2 id="modalName"></h2>
+        <p id="modalDesc"></p>
+        <span id="modalCat" class="modal-cat"></span>
+        <div class="modal-foot">
+          <span class="price price-lg" id="modalPrice"></span>
+          <button id="modalShare" class="share-btn" type="button" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+            <span>اشتراک‌گذاری</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">برای مشاهده‌ی منو، لطفاً جاوااسکریپت مرورگر را فعال کنید.</div>
+  </noscript>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

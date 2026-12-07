@@ -1,0 +1,53 @@
+{
+  "categories": [
+    {
+      "id": "hot-coffee",
+      "name": "قهوه گرم",
+      "icon": "coffee-hot",
+      "description": "اسپرسوهای تازه‌دم از دانه‌های رُست روز",
+      "sortOrder": 1
+    },
+    {
+      "id": "iced-coffee",
+      "name": "قهوه سرد",
+      "icon": "coffee-cold",
+      "description": "خنک، پررنگ و پرکافئین",
+      "sortOrder": 2
+    },
+    {
+      "id": "hot-drinks",
+      "name": "نوشیدنی‌های گرم",
+      "icon": "cup-hot",
+      "description": "غیرقهوه‌ای‌های گرم و دوست‌داشتنی",
+      "sortOrder": 3
+    },
+    {
+      "id": "cold-drinks",
+      "name": "نوشیدنی‌های سرد",
+      "icon": "cup-cold",
+      "description": "ریفرش‌کننده‌های تابستانی",
+      "sortOrder": 4
+    },
+    {
+      "id": "cakes-desserts",
+      "name": "کیک و دسر",
+      "icon": "cake",
+      "description": "خانگی، تازه و روزانه",
+      "sortOrder": 5
+    },
+    {
+      "id": "breakfast",
+      "name": "صبحانه",
+      "icon": "breakfast",
+      "description": "سرو تا ساعت ۱۲ ظهر",
+      "sortOrder": 6
+    },
+    {
+      "id": "snacks",
+      "name": "میان‌وعده",
+      "icon": "snack",
+      "description": "برای گرسنگی‌های کوچک بین کار",
+      "sortOrder": 7
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "cafeName": "کافه رُست",
+  "cafeNameEn": "Roast Café",
+  "tagline": "قهوه‌ی تازه، فضایی گرم و لحظه‌هایی برای ماندن",
+  "description": "منوی دیجیتال کافه رُست؛ اسپرسوهای تازه‌دم، نوشیدنی‌های گرم و سرد، دسرهای خانگی و صبحانه. قیمت‌ها به تومان.",
+  "logo": "assets/images/logo.svg",
+  "heroImage": "assets/images/hero.webp",
+  "phone": "02191001234",
+  "address": "تهران، خیابان ولیعصر، بالاتر از پارک‌وی، پلاک ۱۲",
+  "instagram": "https://instagram.com/roast.cafe",
+  "telegram": "",
+  "whatsapp": "",
+  "wifi": "Roast-Guest",
+  "currency": "تومان",
+  "hours": {
+    "openTime": "08:00",
+    "closeTime": "23:00",
+    "note": "همه‌روزه"
+  },
+  "footerNote": "قیمت‌ها به تومان است و ممکن است بدون اطلاع قبلی تغییر کند."
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل مدیریت منو | Pages CMS</title>
+  <meta name="description" content="راهنمای اتصال منوی کافه به سرویس Pages CMS برای ویرایش بدون کدنویسی">
+  <meta name="robots" content="noindex">
+  <style>
+    @font-face { font-family: 'Vazirmatn'; src: url('../assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('../assets/fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('../assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('../assets/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+    :root {
+      --bg: #FBF7F0; --surface: #FFFEFA; --surface-2: #F4ECDD; --line: #EBDFC9;
+      --ink: #261B14; --ink-2: #6B5D4F; --ink-3: #A2907F;
+      --espresso: #211712; --caramel: #B5793C; --caramel-strong: #9E6427; --gold: #D9A967; --cream: #F6EEDF;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.9; }
+    .wrap { max-width: 780px; margin-inline: auto; padding: 3rem 1.25rem 4rem; }
+    .badge-top { display: inline-flex; align-items: center; gap: .5rem; background: var(--espresso); color: var(--cream); border-radius: 999px; padding: .35rem 1rem; font-size: .8rem; font-weight: 700; }
+    h1 { font-size: 1.9rem; font-weight: 800; margin-top: 1rem; }
+    .lead { color: var(--ink-2); margin-top: .6rem; font-size: 1.02rem; }
+    .cta {
+      display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.6rem;
+      background: var(--caramel); color: #FFF7EA; text-decoration: none;
+      border-radius: 999px; padding: .85rem 2rem; font-weight: 800; font-size: 1rem;
+      box-shadow: 0 6px 20px rgba(181, 121, 60, .35);
+      transition: transform .2s, background .2s;
+    }
+    .cta:hover { background: var(--caramel-strong); transform: translateY(-2px); }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem 1.5rem; margin-top: 1.2rem; }
+    h2 { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; }
+    .num { width: 1.9rem; height: 1.9rem; flex: none; display: grid; place-items: center; background: var(--surface-2); color: var(--caramel-strong); border-radius: 50%; font-size: .9rem; font-weight: 800; }
+    ol.steps { padding-inline-start: 0; list-style: none; counter-reset: step; }
+    ol.steps li { counter-increment: step; display: flex; gap: .8rem; padding-block: .55rem; }
+    ol.steps li::before { content: counter(step, persian); width: 1.8rem; height: 1.8rem; flex: none; display: grid; place-items: center; background: var(--surface-2); color: var(--caramel-strong); border-radius: 50%; font-weight: 800; font-size: .85rem; margin-top: .35rem; }
+    ul { padding-inline-start: 1.2rem; }
+    li::marker { color: var(--caramel); }
+    .grid2 { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1.2rem; }
+    @media (min-width: 640px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+    code { background: var(--surface-2); border-radius: 6px; padding: .1rem .45rem; font-size: .85em; direction: ltr; display: inline-block; }
+    .note { background: #FDF3E3; border: 1px solid #F0DDBB; border-radius: 14px; padding: 1rem 1.2rem; font-size: .92rem; color: #7A5A38; margin-top: 1.2rem; }
+    .muted { color: var(--ink-3); font-size: .85rem; }
+    footer { text-align: center; margin-top: 3rem; color: var(--ink-3); font-size: .82rem; }
+    a.link { color: var(--caramel-strong); font-weight: 700; text-decoration: none; }
+    a.link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge-top">پنل مدیریت منو</span>
+    <h1>مدیریت منو با Pages CMS</h1>
+    <p class="lead">
+      این پروژه هیچ پنل مدیریتی سمت سرور و هیچ دیتابیس‌ای ندارد؛ عمداً! محتوای منو در چند فایل
+      <code>JSON</code> داخل مخزن گیت‌هاب ذخیره می‌شود و برای ویرایشِ آن بدون لمس کد، از سرویس رایگان
+      <a class="link" href="https://pagescms.org" target="_blank" rel="noopener">Pages CMS</a> استفاده می‌کنیم.
+      این سرویس مستقیماً به مخزن گیت‌هاب شما متصل می‌شود و هر ویرایش، یک کامیت معمولی در مخزن ثبت می‌کند.
+    </p>
+    <a class="cta" href="https://pagescms.org" target="_blank" rel="noopener">ورود به Pages CMS ↗</a>
+
+    <div class="card">
+      <h2><span class="num">۱</span>اتصال کافه به پنل (فقط یک بار)</h2>
+      <ol class="steps">
+        <li>به <a class="link" href="https://pagescms.org" target="_blank" rel="noopener">pagescms.org</a> بروید و با اکانت گیت‌هاب وارد شوید.</li>
+        <li>گزینه‌ی <strong>Open a repository</strong> را انتخاب و مخزن منوی کافه را باز کنید.</li>
+        <li>Pages CMS فایل <code>.pages.yml</code> موجود در ریشه‌ی مخزن را می‌خواند و به‌طور خودکار پنل فارسیِ محصولات، دسته‌بندی‌ها و تنظیمات را می‌سازد.</li>
+        <li>از این به بعد هر بار که وارد شوید، منوی کافه در داشبورد شما نمایش داده می‌شود.</li>
+      </ol>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>چه چیزهایی قابل ویرایش است؟</h2>
+        <ul>
+          <li><strong>محصولات:</strong> افزودن، ویرایش، حذف، قیمت، توضیحات، تصویر، وضعیت موجودی و نشان «پرفروش»</li>
+          <li><strong>دسته‌بندی‌ها:</strong> نام، آیکون، توضیح و ترتیب بخش‌ها</li>
+          <li><strong>تنظیمات کافه:</strong> نام، شعار، تلفن، آدرس، اینستاگرام، وای‌فای، ساعت کاری و تصویر هدر</li>
+          <li><strong>تصاویر:</strong> آپلود مستقیم در <code>assets/images</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>امنیت و دسترسی‌ها</h2>
+        <ul>
+          <li>هیچ توکن یا رمزی داخل کدِ سایت قرار نمی‌گیرد؛ ورود فقط از سایت Pages CMS انجام می‌شود.</li>
+          <li>Pages CMS از طریق OAuth به گیت‌هاب متصل می‌شود؛ دسترسی را می‌توانید از <strong>Settings ← Applications ← Authorized OAuth Apps</strong> لغو کنید.</li>
+          <li>فقط افرادی که دسترسی نوشتن (Write) به مخزن دارند می‌توانند ویرایش کنند.</li>
+          <li>هر ویرایش یک کامیت شفاف در تاریخچه‌ی مخزن ثبت می‌کند؛ برگرداندن تغییرات با یک Revert ساده انجام می‌شود.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>محدودیت‌ها را بشناسید:</strong> ویرایش نیاز به اینترنت و حساب گیت‌هاب دارد و هر تغییر پس از کامیت،
+      معمولاً طی یک تا دو دقیقه در سایت عمومی (GitHub Pages) به‌روز می‌شود. اگر نام کاربری مخزن یا نام فایل‌ها
+      تغییر کند، مسیرهای <code>data/*.json</code> نباید جابه‌جا شوند.
+    </div>
+
+    <div class="card">
+      <h2>پیش‌نمایش زودهنگام</h2>
+      <p>
+        پس از هر تغییر در Pages CMS، می‌توانید نتیجه را مستقیم روی سایت عمومی منو ببینید؛
+        کافی است صفحه‌ی منو را با کلید <code>Ctrl + Shift + R</code> بدون کش بازخوانی کنید.
+        جزئیات کامل در فایل <code>README.md</code> مخزن آمده است.
+      </p>
+    </div>
+
+    <footer>این صفحه فقط یک راهنمای استاتیک است؛ پنل واقعیِ مدیریت در pagescms.org باز می‌شود.</footer>
+  </div>
+</body>
+</html>
