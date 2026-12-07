@@ -1,0 +1,183 @@
+media:
+  input: cafe-menu/assets/images
+  output: assets/images
+
+content:
+  - name: products
+    label: محصولات منو
+    type: file
+    path: cafe-menu/data/products.json
+    fields:
+      - name: products
+        label: فهرست محصولات
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: شناسه محصول
+            type: string
+            required: true
+            pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+            description: شناسه انگلیسی و یکتا؛ پس از ساخت محصول بهتر است تغییر نکند.
+          - name: name
+            label: نام محصول
+            type: string
+            required: true
+          - name: description
+            label: توضیحات
+            type: text
+          - name: price
+            label: قیمت (تومان)
+            type: number
+            required: true
+            description: فقط عدد وارد کنید؛ بدون جداکننده و بدون واژه تومان.
+          - name: category
+            label: دسته‌بندی
+            type: select
+            required: true
+            options:
+              values:
+                - value: hot-coffee
+                  label: قهوه گرم
+                - value: iced-coffee
+                  label: قهوه سرد
+                - value: hot-drinks
+                  label: نوشیدنی‌های گرم
+                - value: cold-drinks
+                  label: نوشیدنی‌های سرد
+                - value: cakes-desserts
+                  label: کیک و دسر
+                - value: breakfast
+                  label: صبحانه
+                - value: snacks
+                  label: میان‌وعده
+          - name: image
+            label: تصویر محصول
+            type: image
+            description: تصویر را از کتابخانه رسانه انتخاب یا بارگذاری کنید.
+          - name: available
+            label: موجود است؟
+            type: boolean
+          - name: bestseller
+            label: پرفروش است؟
+            type: boolean
+          - name: sortOrder
+            label: ترتیب نمایش
+            type: number
+
+  - name: categories
+    label: دسته‌بندی‌ها
+    type: file
+    path: cafe-menu/data/categories.json
+    fields:
+      - name: categories
+        label: فهرست دسته‌بندی‌ها
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: شناسه دسته‌بندی
+            type: string
+            required: true
+            pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+            description: باید انگلیسی و یکتا باشد؛ شناسه دسته‌های موجود را تغییر ندهید.
+          - name: name
+            label: نام دسته‌بندی
+            type: string
+            required: true
+          - name: icon
+            label: آیکون
+            type: select
+            options:
+              values:
+                - value: coffee-hot
+                  label: قهوه گرم
+                - value: coffee-cold
+                  label: قهوه سرد
+                - value: cup-hot
+                  label: فنجان گرم
+                - value: cup-cold
+                  label: فنجان سرد
+                - value: cake
+                  label: کیک
+                - value: breakfast
+                  label: صبحانه
+                - value: snack
+                  label: میان‌وعده
+          - name: description
+            label: توضیح کوتاه
+            type: text
+          - name: sortOrder
+            label: ترتیب نمایش
+            type: number
+
+  - name: cafe_settings
+    label: اطلاعات کافه
+    type: file
+    path: cafe-menu/data/settings.json
+    fields:
+      - name: cafeName
+        label: نام کافه
+        type: string
+        required: true
+      - name: cafeNameEn
+        label: نام انگلیسی کافه
+        type: string
+      - name: tagline
+        label: شعار کافه
+        type: string
+      - name: description
+        label: توضیحات و معرفی
+        type: text
+      - name: logo
+        label: لوگو
+        type: image
+      - name: heroImage
+        label: تصویر هدر
+        type: image
+      - name: phone
+        label: تلفن
+        type: string
+      - name: address
+        label: آدرس
+        type: text
+      - name: instagram
+        label: لینک اینستاگرام
+        type: string
+      - name: telegram
+        label: لینک تلگرام
+        type: string
+      - name: whatsapp
+        label: لینک واتساپ
+        type: string
+      - name: wifi
+        label: نام شبکه وای‌فای
+        type: string
+      - name: currency
+        label: واحد پول
+        type: string
+      - name: hours
+        label: ساعت کاری
+        type: object
+        fields:
+          - name: openTime
+            label: ساعت شروع (مثلاً 08:00)
+            type: string
+          - name: closeTime
+            label: ساعت پایان (مثلاً 23:00)
+            type: string
+          - name: note
+            label: توضیح ساعت کاری
+            type: string
+      - name: footerNote
+        label: یادداشت پایین منو
+        type: text
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      update: 'ویرایش {path} از پنل مدیریت'
+      create: 'افزودن {path} از پنل مدیریت'
+      delete: 'حذف {path} از پنل مدیریت'
