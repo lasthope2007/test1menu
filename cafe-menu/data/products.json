@@ -329,6 +329,16 @@
       "available": true,
       "bestseller": true,
       "sortOrder": 30
+    },
+    {
+      "id": "pizaa",
+      "name": "پیتزا",
+      "description": "پیتزا پپرونی",
+      "price": 500000,
+      "category": "snacks",
+      "available": true,
+      "bestseller": false,
+      "sortOrder": 31
     }
   ]
 }
